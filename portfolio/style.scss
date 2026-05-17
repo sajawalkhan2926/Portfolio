@@ -1,0 +1,182 @@
+// ═══════════════════════════════════════════════════════════════
+// CYBERPUNK PORTFOLIO — style.scss
+// This is the SCSS source. Compile to style.css using:
+//   sass style.scss style.css --style=compressed
+//   or: npx sass style.scss style.css --watch
+// ═══════════════════════════════════════════════════════════════
+
+// ─── SCSS Variables (maps to CSS Custom Properties) ───────────
+$bg:           #060810;
+$bg-2:         #0b0e1a;
+$bg-3:         #0f1220;
+
+$neon-blue:    #00d4ff;
+$neon-purple:  #a855f7;
+$neon-cyan:    #06ffa5;
+$neon-pink:    #ff2d78;
+$neon-amber:   #ffb800;
+
+$text:         #e2e8f4;
+$text-muted:   #6b7a99;
+$text-dim:     #3d4d6b;
+
+$font-display: 'Orbitron', monospace;
+$font-mono:    'Space Mono', monospace;
+$font-body:    'Inter', sans-serif;
+
+$ease-out:     cubic-bezier(0.16, 1, 0.3, 1);
+$duration:     0.4s;
+
+// ─── Breakpoints ──────────────────────────────────────────────
+$bp-sm:  480px;
+$bp-md:  768px;
+$bp-lg:  1024px;
+$bp-xl:  1280px;
+
+// ─── Mixins ───────────────────────────────────────────────────
+@mixin respond-to($bp) {
+  @media (max-width: #{$bp}) { @content; }
+}
+
+@mixin glow($color, $intensity: 0.4) {
+  box-shadow: 0 0 20px rgba($color, $intensity), 0 0 60px rgba($color, $intensity * 0.4);
+}
+
+@mixin neon-border($color: $neon-blue) {
+  border: 1px solid rgba($color, 0.3);
+  &:hover {
+    border-color: rgba($color, 0.7);
+    @include glow($color);
+  }
+}
+
+@mixin glassmorphism($blur: 20px, $opacity: 0.06) {
+  background: rgba(255, 255, 255, $opacity);
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+}
+
+@mixin gradient-text($from: $neon-blue, $to: $neon-purple) {
+  background: linear-gradient(135deg, $from, $to);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@mixin cyber-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 2rem;
+  font-family: $font-mono;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all $duration $ease-out;
+}
+
+@mixin flex-center { display: flex; align-items: center; justify-content: center; }
+@mixin absolute-fill { position: absolute; inset: 0; }
+@mixin section-padding { padding: 8rem 0; }
+
+// ─── Animations ───────────────────────────────────────────────
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -40px) scale(1.05); }
+  66% { transform: translate(-20px, 20px) scale(0.95); }
+}
+
+@keyframes ringRotate { to { transform: rotate(360deg); } }
+
+@keyframes floatTag {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes scanline {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 100vh; }
+}
+
+@keyframes gridPulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes lineSlide { to { left: 200%; } }
+
+// ─── Placeholder styles ───────────────────────────────────────
+// The full compiled CSS is in style.css
+// This SCSS file demonstrates the architecture and mixins.
+// Usage examples:
+
+// .my-card {
+//   @include glassmorphism();
+//   @include neon-border($neon-blue);
+//   border-radius: 16px;
+//   padding: 2rem;
+// }
+
+// .my-heading {
+//   @include gradient-text($neon-blue, $neon-purple);
+//   font-family: $font-display;
+//   font-weight: 900;
+// }
+
+// .my-button {
+//   @include cyber-button;
+//   background: linear-gradient(135deg, $neon-blue, $neon-purple);
+//   color: #000;
+//   font-weight: 700;
+// }
+
+// @include respond-to($bp-md) {
+//   .grid { grid-template-columns: 1fr; }
+// }
+
+// ─── SCSS Folder Architecture (recommended) ───────────────────
+//
+// scss/
+// ├── abstracts/
+// │   ├── _variables.scss      ← Design tokens
+// │   ├── _mixins.scss         ← Reusable mixins
+// │   ├── _functions.scss      ← SCSS functions
+// │   └── _animations.scss     ← Keyframes
+// ├── base/
+// │   ├── _reset.scss          ← Box-sizing, margins
+// │   ├── _typography.scss     ← Font imports, base text
+// │   └── _root.scss           ← CSS custom properties
+// ├── components/
+// │   ├── _buttons.scss        ← .btn variants
+// │   ├── _cards.scss          ← Skill, testi, process cards
+// │   ├── _forms.scss          ← Input, textarea, label
+// │   ├── _cursor.scss         ← Custom cursor
+// │   └── _loader.scss         ← Loading screen
+// ├── layout/
+// │   ├── _navbar.scss         ← Header + mobile menu
+// │   ├── _hero.scss           ← Hero section
+// │   ├── _about.scss
+// │   ├── _skills.scss
+// │   ├── _process.scss
+// │   ├── _testimonials.scss
+// │   ├── _login.scss
+// │   ├── _contact.scss
+// │   └── _footer.scss
+// ├── utilities/
+// │   ├── _helpers.scss        ← .container, .section, .accent
+// │   └── _responsive.scss     ← Breakpoint utilities
+// └── main.scss                ← @forward all partials

@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Frontend Developer & WordPress Specialist. Building immersive digital experiences with modern web technologies."
+    />
+    <meta
+      name="keywords"
+      content="Frontend Developer, WordPress Developer, Content Writer, HTML5, CSS3, SASS, SEO, Elementor, Figma"
+    />
+    <meta name="author" content="Sajawal Khan" />
+    <meta
+      property="og:title"
+      content="Sajawal Khan — Frontend & WordPress Developer"
+    />
+    <meta
+      property="og:description"
+      content="Crafting immersive, high-performance digital experiences."
+    />
+    <meta property="og:type" content="website" />
+    <title>Sajawal Khan — Frontend Developer &amp; Digital Craftsman</title>
+
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- GSAP -->
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+      defer
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"
+      defer
+    ></script>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="loading">
+    <!-- ═══════════════════════════════════════════
+       LOADING SCREEN
+  ═══════════════════════════════════════════ -->
+    <div id="loader" aria-hidden="true">
+      <div class="loader__inner">
+        <div class="loader__logo">
+          <span class="loader__bracket">[</span>
+          <span class="loader__text" id="loader-text">INITIALIZING</span>
+          <span class="loader__bracket">]</span>
+        </div>
+        <div class="loader__bar-wrap">
+          <div class="loader__bar" id="loader-bar"></div>
+        </div>
+        <div class="loader__percent" id="loader-percent">0%</div>
+      </div>
+      <div class="loader__scanline"></div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+       CUSTOM CURSOR
+  ═══════════════════════════════════════════ -->
+    <div class="cursor" id="cursor" aria-hidden="true"></div>
+    <div class="cursor-follower" id="cursor-follower" aria-hidden="true"></div>
+
+    <!-- ═══════════════════════════════════════════
+       SCROLL PROGRESS
+  ═══════════════════════════════════════════ -->
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- ═══════════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════════ -->
+    <header class="navbar" id="navbar" role="banner">
+      <nav class="navbar__inner" aria-label="Main navigation">
+        <a href="#hero" class="navbar__logo" aria-label="Home">
+          <span class="logo-bracket">&lt;</span>
+          <span class="logo-name">Sajawal Khan</span>
+          <span class="logo-bracket">/&gt;</span>
+        </a>
+
+        <ul class="navbar__links" id="nav-links" role="list">
+          <li><a href="#about" class="nav-link" data-text="About">About</a></li>
+          <li>
+            <a href="#skills" class="nav-link" data-text="Skills">Skills</a>
+          </li>
+          <li>
+            <a href="#process" class="nav-link" data-text="Process">Process</a>
+          </li>
+          <li>
+            <a href="#testimonials" class="nav-link" data-text="Reviews"
+              >Reviews</a
+            >
+          </li>
+          <li>
+            <a href="#contact" class="nav-link" data-text="Contact">Contact</a>
+          </li>
+          <li>
+            <a href="#login" class="nav-link nav-link--cta" data-text="Login"
+              >Login</a
+            >
+          </li>
+        </ul>
+
+        <button
+          class="navbar__toggle"
+          id="nav-toggle"
+          aria-label="Toggle mobile menu"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <div class="mobile-menu__inner">
+        <ul role="list">
+          <li><a href="#about" class="mobile-nav-link">01 &mdash; About</a></li>
+          <li>
+            <a href="#skills" class="mobile-nav-link">02 &mdash; Skills</a>
+          </li>
+          <li>
+            <a href="#process" class="mobile-nav-link">03 &mdash; Process</a>
+          </li>
+          <li>
+            <a href="#testimonials" class="mobile-nav-link"
+              >04 &mdash; Reviews</a
+            >
+          </li>
+          <li>
+            <a href="#contact" class="mobile-nav-link">05 &mdash; Contact</a>
+          </li>
+          <li><a href="#login" class="mobile-nav-link">06 &mdash; Login</a></li>
+        </ul>
+        <div class="mobile-menu__social">
+          <a href="#" aria-label="GitHub">GH</a>
+          <a href="#" aria-label="LinkedIn">LI</a>
+          <a href="#" aria-label="Twitter">TW</a>
+        </div>
+      </div>
+    </div>
+
+    <main id="main-content">
+      <!-- ═══════════════════════════════════════════
+         HERO SECTION
+    ═══════════════════════════════════════════ -->
+      <section id="hero" class="hero" aria-label="Hero introduction">
+        <!-- Animated canvas background -->
+        <canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+        <!-- Grid overlay -->
+        <div class="hero__grid" aria-hidden="true"></div>
+
+        <!-- Glow orbs -->
+        <div class="hero__orb hero__orb--1" aria-hidden="true"></div>
+        <div class="hero__orb hero__orb--2" aria-hidden="true"></div>
+        <div class="hero__orb hero__orb--3" aria-hidden="true"></div>
+
+        <div class="hero__content">
+          <div class="hero__eyebrow" data-reveal>
+            <span class="hero__status-dot"></span>
+            <span>Available for Projects</span>
+          </div>
+
+          <h1 class="hero__title" data-reveal>
+            <span class="hero__line">Crafting</span>
+            <span class="hero__line hero__line--accent">Digital</span>
+            <span class="hero__line">Realities</span>
+          </h1>
+
+          <div class="hero__subtitle" data-reveal>
+            <span>I am a&nbsp;</span>
+            <span class="hero__typed" id="typed-text" aria-live="polite"></span>
+            <span class="hero__cursor-blink" aria-hidden="true">|</span>
+          </div>
+
+          <p class="hero__desc" data-reveal>
+            Frontend Developer · WordPress Specialist · Content Architect<br />
+            Building immersive experiences at the intersection of code &amp;
+            design.
+          </p>
+
+          <div class="hero__cta" data-reveal>
+            <a href="#about" class="btn btn--primary">
+              <span class="btn__text">Explore My Work</span>
+              <span class="btn__glitch" aria-hidden="true"
+                >Explore My Work</span
+              >
+            </a>
+            <a href="#contact" class="btn btn--outline">
+              <span>Initiate Contact</span>
+            </a>
+          </div>
+
+          <div class="hero__scroll-hint" data-reveal aria-hidden="true">
+            <div class="scroll-line"></div>
+            <span>Scroll</span>
+          </div>
+        </div>
+
+        <!-- Floating tech tags -->
+        <div class="hero__tags" aria-hidden="true">
+          <span class="float-tag" style="--delay: 0s">HTML5</span>
+          <span class="float-tag" style="--delay: 0.4s">CSS3</span>
+          <span class="float-tag" style="--delay: 0.8s">SASS</span>
+          <span class="float-tag" style="--delay: 1.2s">WordPress</span>
+          <span class="float-tag" style="--delay: 1.6s">SEO</span>
+          <span class="float-tag" style="--delay: 2s">Figma</span>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════
+         ABOUT SECTION
+    ═══════════════════════════════════════════ -->
+      <section id="about" class="about section" aria-label="About me">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <span class="section-tag">// 01 &mdash; Identity</span>
+            <h2 class="section-title">About <span class="accent">Me</span></h2>
+          </div>
+
+          <div class="about__grid">
+            <div class="about__visual" data-reveal>
+              <div class="about__avatar-wrap">
+                <div class="about__avatar">
+                  <div
+                    class="avatar__placeholder"
+                    aria-label="Developer avatar"
+                  >
+                    <div class="avatar__code">
+                      <span>&lt;dev&gt;</span>
+                      <span class="avatar__name">SK</span>
+                      <span>&lt;/dev&gt;</span>
+                    </div>
+                  </div>
+                  <div class="avatar__ring avatar__ring--1"></div>
+                  <div class="avatar__ring avatar__ring--2"></div>
+                  <div class="avatar__corner avatar__corner--tl"></div>
+                  <div class="avatar__corner avatar__corner--tr"></div>
+                  <div class="avatar__corner avatar__corner--bl"></div>
+                  <div class="avatar__corner avatar__corner--br"></div>
+                </div>
+              </div>
+              <div class="about__stats">
+                <div class="stat-card">
+                  <span class="stat-card__num" data-count="2">0</span
+                  ><span class="stat-card__unit">+</span>
+                  <span class="stat-card__label">Years Coding</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-card__num" data-count="40">0</span
+                  ><span class="stat-card__unit">+</span>
+                  <span class="stat-card__label">Projects Built</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-card__num" data-count="25">0</span
+                  ><span class="stat-card__unit">+</span>
+                  <span class="stat-card__label">Happy Clients</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="about__text" data-reveal>
+              <p class="about__lead">
+                I'm a
+                <mark>Frontend Developer &amp; WordPress Specialist</mark> who
+                transforms complex ideas into pixel-perfect, performance-driven
+                digital experiences.
+              </p>
+              <p>
+                My work lives at the intersection of clean code and bold design.
+                I specialize in building responsive, accessible, and visually
+                immersive web interfaces from custom WordPress themes to
+                hand-crafted HTML/CSS/JS solutions.
+              </p>
+              <p>
+                Beyond development, I craft compelling content that speaks to
+                audiences and drives real engagement. I believe every pixel has
+                a purpose and every line of code tells a story.
+              </p>
+
+              <div class="about__pillars">
+                <div class="pillar">
+                  <div class="pillar__icon">◈</div>
+                  <div>
+                    <strong>Frontend Dev</strong>
+                    <span>HTML, CSS, SASS, JS</span>
+                  </div>
+                </div>
+                <div class="pillar">
+                  <div class="pillar__icon">◈</div>
+                  <div>
+                    <strong>WordPress</strong>
+                    <span>Custom Themes, Elementor</span>
+                  </div>
+                </div>
+                <div class="pillar">
+                  <div class="pillar__icon">◈</div>
+                  <div>
+                    <strong>Content Writing</strong>
+                    <span>SEO Copy, Web Content</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="about__cta">
+                <a href="#contact" class="btn btn--primary">Let's Talk</a>
+                <a href="#" class="btn btn--ghost" download>Download CV</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════
+         SKILLS SECTION
+    ═══════════════════════════════════════════ -->
+      <section id="skills" class="skills section" aria-label="Skills">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <span class="section-tag">// 02 &mdash; Arsenal</span>
+            <h2 class="section-title">My <span class="accent">Skills</span></h2>
+          </div>
+
+          <div class="skills__grid">
+            <!-- Frontend -->
+            <div class="skill-category" data-reveal>
+              <div class="skill-category__header">
+                <span class="skill-category__icon">⬡</span>
+                <h3>Frontend</h3>
+              </div>
+              <div class="skill-bars">
+                <div class="skill-bar" data-skill="HTML5" data-level="95">
+                  <div class="skill-bar__info">
+                    <span>HTML5</span><span class="skill-bar__pct">95%</span>
+                  </div>
+                  <div class="skill-bar__track">
+                    <div class="skill-bar__fill" style="--target: 95%"></div>
+                  </div>
+                </div>
+                <div class="skill-bar" data-skill="CSS3 / SASS" data-level="90">
+                  <div class="skill-bar__info">
+                    <span>CSS3 / SASS</span
+                    ><span class="skill-bar__pct">90%</span>
+                  </div>
+                  <div class="skill-bar__track">
+                    <div class="skill-bar__fill" style="--target: 90%"></div>
+                  </div>
+                </div>
+                <div class="skill-bar" data-skill="JavaScript" data-level="80">
+                  <div class="skill-bar__info">
+                    <span>JavaScript</span
+                    ><span class="skill-bar__pct">80%</span>
+                  </div>
+                  <div class="skill-bar__track">
+                    <div class="skill-bar__fill" style="--target: 80%"></div>
+                  </div>
+                </div>
+                <div
+                  class="skill-bar"
+                  data-skill="Responsive Design"
+                  data-level="95"
+                >
+                  <div class="skill-bar__info">
+                    <span>Responsive Design</span
+                    ><span class="skill-bar__pct">95%</span>
+                  </div>
+                  <div class="skill-bar__track">
+                    <div class="skill-bar__fill" style="--target: 95%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- WordPress -->
+            <div class="skill-category" data-reveal>
+              <div class="skill-category__header">
+                <span class="skill-category__icon">⬡</span>
+                <h3>WordPress</h3>
+              </div>
+              <div class="skill-bars">
+                <div class="skill-bar" data-skill="WordPress" data-level="92">
+                  <div class="skill-bar__info">
+                    <span>WordPress</span
+                    ><span class="skill-bar__pct">92%</span>
+                  </div>
+                  <div class="skill-bar__track">
+                    <div class="skill-bar__fill" style="--target: 92%"></div>
+                  </div>
+                </div>
+                <div class="skill-bar" data-skill="Elementor" data-level="95">
+                  <div class="skill-bar__info">
+                    <span>Elementor</span
+                    ><span class="skill-bar__pct">95%</span>
+                  </div>
+                  <div class="skill-bar__track">
+                    <div class="skill-bar__fill" style="--target: 95%"></div>
+                  </div>
+                </div>
+                <div
+                  class="skill-bar"
+                  data-skill="Custom Themes"
+                  data-level="85"
+                >
+                  <div class="skill-bar__info">
+                    <span>Custom Themes</span
+                    ><span class="skill-bar__pct">85%</span>
+                  </div>
+                  <div class="skill-bar__track">
+                    <div class="skill-bar__fill" style="--target: 85%"></div>
+                  </div>
+                </div>
+                <div class="skill-bar" data-skill="WooCommerce" data-level="78">
+                  <div class="skill-bar__info">
+                    <span>WooCommerce</span
+                    ><span class="skill-bar__pct">78%</span>
+                  </div>
+                  <div class="skill-bar__track">
+                    <div class="skill-bar__fill" style="--target: 78%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SEO / Content -->
+            <div class="skill-category" data-reveal>
+              <div class="skill-category__header">
+                <span class="skill-category__icon">⬡</span>
+                <h3>SEO &amp; Content</h3>
+              </div>
+              <div class="skill-bars">
+                <div class="skill-bar" data-skill="SEO" data-level="88">
+                  <div class="skill-bar__info">
+                    <span>SEO</span><span class="skill-bar__pct">88%</span>
+                  </div>
+                  <div class="skill-bar__track">
+                    <div class="skill-bar__fill" style="--target: 88%"></div>
+                  </div>
+                </div>
+                <div
+                  class="skill-bar"
+                  data-skill="Content Writing"
+                  data-level="90"
+                >
+                  <div class="skill-bar__info">
+                    <span>Content Writing</span
+                    ><span class="skill-bar__pct">90%</span>
+                  </div>
+                  <div class="skill-bar__track">
+                    <div class="skill-bar__fill" style="--target: 90%"></div>
+                  </div>
+                </div>
+                <div class="skill-bar" data-skill="Copywriting" data-level="82">
+                  <div class="skill-bar__info">
+                    <span>Copywriting</span
+                    ><span class="skill-bar__pct">82%</span>
+                  </div>
+                  <div class="skill-bar__track">
+                    <div class="skill-bar__fill" style="--target: 82%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Design -->
+            <div class="skill-category" data-reveal>
+              <div class="skill-category__header">
+                <span class="skill-category__icon">⬡</span>
+                <h3>Design</h3>
+              </div>
+              <div class="skill-bars">
+                <div class="skill-bar" data-skill="Figma" data-level="85">
+                  <div class="skill-bar__info">
+                    <span>Figma</span><span class="skill-bar__pct">85%</span>
+                  </div>
+                  <div class="skill-bar__track">
+                    <div class="skill-bar__fill" style="--target: 85%"></div>
+                  </div>
+                </div>
+                <div
+                  class="skill-bar"
+                  data-skill="UI / UX Design"
+                  data-level="80"
+                >
+                  <div class="skill-bar__info">
+                    <span>UI / UX Design</span
+                    ><span class="skill-bar__pct">80%</span>
+                  </div>
+                  <div class="skill-bar__track">
+                    <div class="skill-bar__fill" style="--target: 80%"></div>
+                  </div>
+                </div>
+                <div class="skill-bar" data-skill="Wireframing" data-level="88">
+                  <div class="skill-bar__info">
+                    <span>Wireframing</span
+                    ><span class="skill-bar__pct">88%</span>
+                  </div>
+                  <div class="skill-bar__track">
+                    <div class="skill-bar__fill" style="--target: 88%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tech icons row -->
+          <div class="skills__tools" data-reveal aria-label="Technologies">
+            <div class="tool-badge">HTML5</div>
+            <div class="tool-badge">CSS3</div>
+            <div class="tool-badge">SASS</div>
+            <div class="tool-badge">JavaScript</div>
+            <div class="tool-badge">WordPress</div>
+            <div class="tool-badge">Elementor</div>
+            <div class="tool-badge">Figma</div>
+            <div class="tool-badge">SEO</div>
+            <div class="tool-badge">Git</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════
+         PROCESS SECTION
+    ═══════════════════════════════════════════ -->
+      <section id="process" class="process section" aria-label="My workflow">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <span class="section-tag">// 03 &mdash; Protocol</span>
+            <h2 class="section-title">
+              My <span class="accent">Process</span>
+            </h2>
+          </div>
+
+          <div class="process__timeline">
+            <div class="process-step" data-reveal data-step="01">
+              <div class="process-step__num" aria-hidden="true">01</div>
+              <div class="process-step__card">
+                <div class="process-step__icon">◎</div>
+                <h3>Research</h3>
+                <p>
+                  Deep dive into project goals, target audience, and competitor
+                  landscape. Data-driven discovery that shapes every design and
+                  development decision.
+                </p>
+                <div class="process-step__tags">
+                  <span>Discovery</span><span>Analysis</span
+                  ><span>Strategy</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="process-step" data-reveal data-step="02">
+              <div class="process-step__num" aria-hidden="true">02</div>
+              <div class="process-step__card">
+                <div class="process-step__icon">◎</div>
+                <h3>Wireframing</h3>
+                <p>
+                  Sketching the architecture of ideas. Low-fidelity blueprints
+                  that map user journeys and establish content hierarchy before
+                  any pixel is styled.
+                </p>
+                <div class="process-step__tags">
+                  <span>Layout</span><span>UX Flow</span><span>Structure</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="process-step" data-reveal data-step="03">
+              <div class="process-step__num" aria-hidden="true">03</div>
+              <div class="process-step__card">
+                <div class="process-step__icon">◎</div>
+                <h3>UI Design</h3>
+                <p>
+                  High-fidelity Figma prototypes with meticulous attention to
+                  typography, color, spacing, and micro-interactions. Design
+                  that converts.
+                </p>
+                <div class="process-step__tags">
+                  <span>Figma</span><span>Prototyping</span><span>Visual</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="process-step" data-reveal data-step="04">
+              <div class="process-step__num" aria-hidden="true">04</div>
+              <div class="process-step__card">
+                <div class="process-step__icon">◎</div>
+                <h3>Development</h3>
+                <p>
+                  Clean, semantic, and performant code. Whether HTML/CSS/JS or
+                  WordPress/Elementor — built to scale, accessible by default,
+                  and responsive everywhere.
+                </p>
+                <div class="process-step__tags">
+                  <span>HTML/CSS</span><span>WordPress</span><span>JS</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="process-step" data-reveal data-step="05">
+              <div class="process-step__num" aria-hidden="true">05</div>
+              <div class="process-step__card">
+                <div class="process-step__icon">◎</div>
+                <h3>Optimization</h3>
+                <p>
+                  Speed, SEO, and performance tuning. Core Web Vitals, image
+                  optimization, clean meta structure, and accessibility checks
+                  before going live.
+                </p>
+                <div class="process-step__tags">
+                  <span>SEO</span><span>Performance</span><span>a11y</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="process-step" data-reveal data-step="06">
+              <div class="process-step__num" aria-hidden="true">06</div>
+              <div class="process-step__card">
+                <div class="process-step__icon">◎</div>
+                <h3>Launch</h3>
+                <p>
+                  Deployment, final QA, cross-browser testing, and handoff.
+                  Post-launch monitoring ensures everything runs smoothly in the
+                  wild.
+                </p>
+                <div class="process-step__tags">
+                  <span>Deploy</span><span>QA</span><span>Handoff</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════
+         TESTIMONIALS SECTION
+    ═══════════════════════════════════════════ -->
+      <section
+        id="testimonials"
+        class="testimonials section"
+        aria-label="Client testimonials"
+      >
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <span class="section-tag">// 04 &mdash; Signals</span>
+            <h2 class="section-title">
+              What They <span class="accent">Say</span>
+            </h2>
+          </div>
+
+          <div class="testimonials__track" id="testimonials-track" role="list">
+            <article class="testi-card" data-reveal role="listitem">
+              <div class="testi-card__quote" aria-hidden="true">"</div>
+              <p class="testi-card__text">
+                Working with this developer was a game-changer. The website they
+                built for us is not only stunning but converts visitors into
+                customers effortlessly. Absolute pixel perfection.
+              </p>
+              <div class="testi-card__author">
+                <div class="testi-card__avatar" aria-hidden="true">AK</div>
+                <div>
+                  <strong>Ahmad Khalid</strong>
+                  <span>CEO, TechFlow Agency</span>
+                </div>
+                <div class="testi-card__stars" aria-label="5 stars">★★★★★</div>
+              </div>
+            </article>
+
+            <article class="testi-card" data-reveal role="listitem">
+              <div class="testi-card__quote" aria-hidden="true">"</div>
+              <p class="testi-card__text">
+                The WordPress site delivered exceeded every expectation. Fast,
+                responsive, and SEO-optimized from day one. Our organic traffic
+                doubled within 3 months of launch.
+              </p>
+              <div class="testi-card__author">
+                <div class="testi-card__avatar" aria-hidden="true">SR</div>
+                <div>
+                  <strong>Sara Rehman</strong>
+                  <span>Marketing Director, BrandLab</span>
+                </div>
+                <div class="testi-card__stars" aria-label="5 stars">★★★★★</div>
+              </div>
+            </article>
+
+            <article class="testi-card" data-reveal role="listitem">
+              <div class="testi-card__quote" aria-hidden="true">"</div>
+              <p class="testi-card__text">
+                Brilliant content writer with deep SEO knowledge. The articles
+                they wrote for us drove real results — top rankings and
+                engagement we hadn't seen before.
+              </p>
+              <div class="testi-card__author">
+                <div class="testi-card__avatar" aria-hidden="true">MJ</div>
+                <div>
+                  <strong>Marcus Jensen</strong>
+                  <span>Founder, ContentEdge</span>
+                </div>
+                <div class="testi-card__stars" aria-label="5 stars">★★★★★</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════
+         LOGIN SECTION
+    ═══════════════════════════════════════════ -->
+      <section id="login" class="login section" aria-label="Login portal">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <span class="section-tag">// 05 &mdash; Access</span>
+            <h2 class="section-title">
+              Secure <span class="accent">Portal</span>
+            </h2>
+          </div>
+
+          <div class="login__wrap" data-reveal>
+            <div class="login__card" id="login-panel">
+              <div class="login__card-header">
+                <div class="login__status-light"></div>
+                <span>SYSTEM ACCESS</span>
+              </div>
+
+              <form
+                class="login__form"
+                id="login-form"
+                novalidate
+                aria-label="Login form"
+              >
+                <div class="form-group">
+                  <label for="login-email">Identity</label>
+                  <input
+                    type="email"
+                    id="login-email"
+                    placeholder="user@domain.com"
+                    autocomplete="email"
+                    required
+                  />
+                  <span class="form-group__line" aria-hidden="true"></span>
+                </div>
+                <div class="form-group">
+                  <label for="login-pass">Access Key</label>
+                  <input
+                    type="password"
+                    id="login-pass"
+                    placeholder="••••••••"
+                    autocomplete="current-password"
+                    required
+                  />
+                  <span class="form-group__line" aria-hidden="true"></span>
+                </div>
+                <button type="submit" class="btn btn--primary btn--full">
+                  <span class="btn__text">Initialize Session</span>
+                  <span class="btn__glitch" aria-hidden="true"
+                    >Initialize Session</span
+                  >
+                </button>
+              </form>
+
+              <div
+                class="login__logged-in"
+                id="logged-in-state"
+                aria-live="polite"
+                hidden
+              >
+                <div class="login__success-icon">✓</div>
+                <p>Access Granted. Welcome back.</p>
+                <button class="btn btn--outline" id="logout-btn">
+                  Terminate Session
+                </button>
+              </div>
+
+              <div class="login__scanline" aria-hidden="true"></div>
+            </div>
+
+            <div class="login__info">
+              <h3>Restricted Zone</h3>
+              <p>
+                This portal provides access to exclusive project dashboards,
+                client reports, and development previews. Authorized personnel
+                only.
+              </p>
+              <ul class="login__perks">
+                <li><span>◈</span> Project Dashboards</li>
+                <li><span>◈</span> Live Dev Previews</li>
+                <li><span>◈</span> Client Reports</li>
+                <li><span>◈</span> Private Assets</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════
+         CONTACT SECTION
+    ═══════════════════════════════════════════ -->
+      <section id="contact" class="contact section" aria-label="Contact me">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <span class="section-tag">// 06 &mdash; Transmit</span>
+            <h2 class="section-title">
+              Get In <span class="accent">Touch</span>
+            </h2>
+          </div>
+
+          <div class="contact__grid">
+            <div class="contact__info" data-reveal>
+              <h3>
+                Let's build something<br /><span class="accent"
+                  >extraordinary.</span
+                >
+              </h3>
+              <p>
+                Whether you need a full WordPress site, a custom frontend build,
+                or high-converting content — let's talk about turning your
+                vision into reality.
+              </p>
+
+              <div class="contact__links">
+                <a href="mailto:sajawalkh121@gmail.com" class="contact-link">
+                  <span class="contact-link__icon">@</span>
+                  <span>sajawalkh121@gmail.com</span>
+                </a>
+                <a href="tel:+03145665459" class="contact-link">
+                  <span class="contact-link__icon">☎</span>
+                  <span>+92 3145665459</span>
+                </a>
+                <div class="contact-link">
+                  <span class="contact-link__icon">◉</span>
+                  <span>Islamabad, Pakistan</span>
+                </div>
+              </div>
+
+              <div class="contact__social">
+                <a href="#" class="social-btn" aria-label="GitHub">GitHub</a>
+                <a href="#" class="social-btn" aria-label="LinkedIn"
+                  >LinkedIn</a
+                >
+                <a href="#" class="social-btn" aria-label="Twitter">Twitter</a>
+              </div>
+            </div>
+
+            <form
+              class="contact__form"
+              id="contact-form"
+              data-reveal
+              novalidate
+              aria-label="Contact form"
+            >
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="c-name">Name</label>
+                  <input
+                    type="text"
+                    id="c-name"
+                    placeholder="Your name"
+                    required
+                  />
+                  <span class="form-group__line" aria-hidden="true"></span>
+                </div>
+                <div class="form-group">
+                  <label for="c-email">Email</label>
+                  <input
+                    type="email"
+                    id="c-email"
+                    placeholder="your@email.com"
+                    required
+                  />
+                  <span class="form-group__line" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="c-subject">Subject</label>
+                <input
+                  type="text"
+                  id="c-subject"
+                  placeholder="Project inquiry..."
+                />
+                <span class="form-group__line" aria-hidden="true"></span>
+              </div>
+              <div class="form-group">
+                <label for="c-message">Message</label>
+                <textarea
+                  id="c-message"
+                  rows="5"
+                  placeholder="Tell me about your project..."
+                  required
+                ></textarea>
+                <span class="form-group__line" aria-hidden="true"></span>
+              </div>
+              <button type="submit" class="btn btn--primary btn--full">
+                <span class="btn__text">Transmit Message</span>
+                <span class="btn__glitch" aria-hidden="true"
+                  >Transmit Message</span
+                >
+              </button>
+              <div
+                class="form-success"
+                id="form-success"
+                hidden
+                aria-live="polite"
+              >
+                Message transmitted successfully! I'll respond within 24 hours.
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+    <footer class="footer" role="contentinfo">
+      <div class="container">
+        <div class="footer__inner">
+          <div class="footer__brand">
+            <a href="#hero" class="navbar__logo">
+              <span class="logo-bracket">&lt;</span>
+              <span class="logo-name">Sajawal Khan</span>
+              <span class="logo-bracket">/&gt;</span>
+            </a>
+            <p>Frontend Developer · WordPress Specialist · Content Writer</p>
+          </div>
+
+          <nav class="footer__nav" aria-label="Footer navigation">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#process">Process</a>
+            <a href="#testimonials">Reviews</a>
+            <a href="#contact">Contact</a>
+          </nav>
+
+          <div class="footer__social">
+            <a href="#" aria-label="GitHub">GH</a>
+            <a href="#" aria-label="LinkedIn">LI</a>
+            <a href="#" aria-label="Twitter">TW</a>
+          </div>
+        </div>
+
+        <div class="footer__bottom">
+          <span>&copy; 2025 Sajawal Khan. All rights reserved.</span>
+          <span class="footer__built">Built with ♥ + pure code</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
